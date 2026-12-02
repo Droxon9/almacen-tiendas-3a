@@ -1,0 +1,85 @@
+﻿@model AlmacenTiendas3A.Models.KardexViewModel
+@{
+    ViewBag.Title = "Kardex";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Kardex</h1>
+    <p class="subtitulo">Historial de entradas y salidas de un artículo, con su saldo acumulado.</p>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<div class="tarjeta mb-3">
+    @using (Html.BeginForm("Kardex", "Reporte", FormMethod.Get, new { @class = "row g-3 align-items-start" }))
+    {
+        <div class="col-12 col-md-5">
+            @Html.LabelFor(m => m.IdArticulo, new { @class = "form-label" })
+            @Html.DropDownListFor(m => m.IdArticulo, Model.Articulos, "Seleccione un artículo", new { @class = "form-select" })
+            @Html.ValidationMessageFor(m => m.IdArticulo, "", new { @class = "text-danger small" })
+        </div>
+        <div class="col-6 col-md-2">
+            @Html.LabelFor(m => m.FechaInicio, new { @class = "form-label" })
+            <input type="date" class="form-control" id="FechaInicio" name="FechaInicio" value="@(Model.FechaInicio.HasValue ? Model.FechaInicio.Value.ToString("yyyy-MM-dd") : "")" />
+            @Html.ValidationMessageFor(m => m.FechaInicio, "", new { @class = "text-danger small" })
+        </div>
+        <div class="col-6 col-md-2">
+            @Html.LabelFor(m => m.FechaFin, new { @class = "form-label" })
+            <input type="date" class="form-control" id="FechaFin" name="FechaFin" value="@(Model.FechaFin.HasValue ? Model.FechaFin.Value.ToString("yyyy-MM-dd") : "")" />
+            @Html.ValidationMessageFor(m => m.FechaFin, "", new { @class = "text-danger small" })
+        </div>
+        <div class="col-12 col-md-3 pt-md-4 mt-md-2">
+            <button type="submit" class="btn btn-3a-azul"><i class="bi bi-search"></i> Consultar</button>
+        </div>
+    }
+</div>
+
+@if (Model.Filas != null)
+{
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="h5 m-0" style="color: var(--azul-osc);">@Model.NomArticulo</h2>
+        <a class="btn btn-3a" href="@Url.Action("KardexExcel", new { IdArticulo = Model.IdArticulo, FechaInicio = Model.FechaInicio.Value.ToString("yyyy-MM-dd"), FechaFin = Model.FechaFin.Value.ToString("yyyy-MM-dd") })">
+            <i class="bi bi-file-earmark-excel"></i> Exportar a Excel
+        </a>
+    </div>
+
+    if (Model.Filas.Count == 0)
+    {
+        <div class="alert alert-info">No hay movimientos de este artículo en el rango de fechas elegido.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle tabla-3a">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th class="num">Cantidad</th>
+                        <th class="num">Precio unitario</th>
+                        <th class="num">Saldo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in Model.Filas)
+                    {
+                        <tr>
+                            <td>@f.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td><span class="@(f.Tipo == "Entrada" ? "estado-normal" : "estado-bajo")">@f.Tipo</span></td>
+                            <td class="num">@f.Cantidad</td>
+                            <td class="num">@(f.PrecioUnitario.HasValue ? "S/ " + f.PrecioUnitario.Value.ToString("N2") : "-")</td>
+                            <td class="num fw-bold">@f.SaldoAcumulado</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

@@ -1,0 +1,35 @@
+﻿@model AlmacenTiendas3A.Models.ProveedorViewModel
+
+@Html.AntiForgeryToken()
+@Html.HiddenFor(m => m.IdProveedor)
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-md-8">
+        @Html.LabelFor(m => m.NomProveedor, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.NomProveedor, new { @class = "form-control", maxlength = 100, autofocus = "autofocus" })
+        @Html.ValidationMessageFor(m => m.NomProveedor, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-12 col-md-4">
+        @Html.LabelFor(m => m.RucProveedor, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.RucProveedor, new { @class = "form-control", maxlength = 11, inputmode = "numeric", placeholder = "11 dígitos" })
+        @Html.ValidationMessageFor(m => m.RucProveedor, "", new { @class = "text-danger small" })
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-md-4">
+        @Html.LabelFor(m => m.TelProveedor, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.TelProveedor, new { @class = "form-control", maxlength = 15 })
+        @Html.ValidationMessageFor(m => m.TelProveedor, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-12 col-md-8">
+        @Html.LabelFor(m => m.DirProveedor, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.DirProveedor, new { @class = "form-control", maxlength = 150 })
+        @Html.ValidationMessageFor(m => m.DirProveedor, "", new { @class = "text-danger small" })
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <button type="submit" class="btn btn-3a">Guardar</button>
+    <a class="btn btn-outline-secondary" href="@Url.Action("Index")">Cancelar</a>
+</div>

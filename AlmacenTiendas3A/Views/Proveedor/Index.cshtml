@@ -1,0 +1,67 @@
+﻿@model List<AlmacenTiendas3A.Entidades.Proveedor>
+@{
+    ViewBag.Title = "Proveedores";
+}
+
+<div class="encabezado-pagina d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+        <h1 class="titulo-pagina">Proveedores</h1>
+        <p class="subtitulo">Empresas que entregan mercadería al almacén.</p>
+    </div>
+    <a class="btn btn-3a" href="@Url.Action("Crear")"><i class="bi bi-plus-lg"></i> Nuevo proveedor</a>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Todavía no hay proveedores registrados.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle tabla-3a">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Razón social</th>
+                    <th>RUC</th>
+                    <th>Teléfono</th>
+                    <th>Dirección</th>
+                    <th style="width: 180px;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.IdProveedor</td>
+                        <td>@p.NomProveedor</td>
+                        <td>@p.RucProveedor</td>
+                        <td>@p.TelProveedor</td>
+                        <td>@p.DirProveedor</td>
+                        <td>
+                            <a class="btn btn-sm btn-3a-azul" href="@Url.Action("Editar", new { id = p.IdProveedor })">Editar</a>
+                            @using (Html.BeginForm("Eliminar", "Proveedor", new { id = p.IdProveedor }, FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('¿Eliminar este proveedor?');" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

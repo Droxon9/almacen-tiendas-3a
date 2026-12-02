@@ -1,0 +1,39 @@
+﻿@model AlmacenTiendas3A.Models.CambiarClaveViewModel
+@{
+    ViewBag.Title = "Cambiar contraseña";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Cambiar contraseña</h1>
+    <p class="subtitulo">Usuario: <strong>@Sesion.Actual.NomUsuario</strong></p>
+</div>
+
+<div class="tarjeta" style="max-width: 520px;">
+    @using (Html.BeginForm("CambiarClave", "Cuenta", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.ClaveActual, new { @class = "form-label" })
+            @Html.PasswordFor(m => m.ClaveActual, new { @class = "form-control", maxlength = 50, autocomplete = "current-password", autofocus = "autofocus" })
+            @Html.ValidationMessageFor(m => m.ClaveActual, "", new { @class = "text-danger small" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.ClaveNueva, new { @class = "form-label" })
+            @Html.PasswordFor(m => m.ClaveNueva, new { @class = "form-control", maxlength = 50, autocomplete = "new-password" })
+            @Html.ValidationMessageFor(m => m.ClaveNueva, "", new { @class = "text-danger small" })
+            <div class="form-text">Entre 6 y 50 caracteres.</div>
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Confirmar, new { @class = "form-label" })
+            @Html.PasswordFor(m => m.Confirmar, new { @class = "form-control", maxlength = 50, autocomplete = "new-password" })
+            @Html.ValidationMessageFor(m => m.Confirmar, "", new { @class = "text-danger small" })
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-3a">Guardar contraseña</button>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Home")">Cancelar</a>
+        </div>
+    }
+</div>

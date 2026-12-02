@@ -1,0 +1,107 @@
+﻿@model List<AlmacenTiendas3A.Entidades.Articulo>
+@{
+    ViewBag.Title = "Artículos";
+    bool esAdmin = Sesion.EsAdministrador;
+}
+
+<div class="encabezado-pagina d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+        <h1 class="titulo-pagina">Artículos</h1>
+        <p class="subtitulo">Consulta del catálogo con su stock actual.</p>
+    </div>
+    @if (esAdmin)
+    {
+        <a class="btn btn-3a" href="@Url.Action("Crear")"><i class="bi bi-plus-lg"></i> Nuevo artículo</a>
+    }
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<div class="tarjeta mb-3">
+    @using (Html.BeginForm("Index", "Articulo", FormMethod.Get, new { @class = "row g-2 align-items-end" }))
+    {
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="idCategoria">Categoría</label>
+            <select class="form-select" id="idCategoria" name="idCategoria">
+                <option value="">Todas</option>
+                @foreach (var c in (IEnumerable<SelectListItem>)ViewBag.Categorias)
+                {
+                    <option value="@c.Value" @(c.Selected ? "selected" : "")>@c.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-5">
+            <label class="form-label" for="nombre">Nombre del artículo</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" maxlength="100" value="@ViewBag.Nombre" placeholder="Parte del nombre" />
+        </div>
+        <div class="col-12 col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-3a-azul"><i class="bi bi-search"></i> Buscar</button>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">Limpiar</a>
+        </div>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No se encontraron artículos con ese criterio.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle tabla-3a">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Artículo</th>
+                    <th>Categoría</th>
+                    <th class="num">Precio de compra</th>
+                    <th class="num">Stock</th>
+                    <th class="num">Mínimo</th>
+                    <th class="num">Máximo</th>
+                    <th>Estado</th>
+                    @if (esAdmin)
+                    {
+                        <th style="width: 180px;">Acciones</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@a.IdArticulo</td>
+                        <td>@a.NomArticulo</td>
+                        <td>@a.NomCategoria</td>
+                        <td class="num">S/ @a.PrecioCompra.ToString("N2")</td>
+                        <td class="num">@a.StockActual</td>
+                        <td class="num">@a.StockMinimo</td>
+                        <td class="num">@a.StockMaximo</td>
+                        <td><span class="@(a.EstadoStock == "Bajo" ? "estado-bajo" : "estado-normal")">@a.EstadoStock</span></td>
+                        @if (esAdmin)
+                        {
+                            <td>
+                                <a class="btn btn-sm btn-3a-azul" href="@Url.Action("Editar", new { id = a.IdArticulo })">Editar</a>
+                                @using (Html.BeginForm("Eliminar", "Articulo", new { id = a.IdArticulo }, FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('¿Eliminar este artículo?');" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

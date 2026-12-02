@@ -1,0 +1,118 @@
+﻿@model AlmacenTiendas3A.Entidades.ResumenInicio
+@{
+    ViewBag.Title = "Inicio";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Inicio</h1>
+    <p class="subtitulo">Bienvenido, <strong>@Sesion.Actual.NomUsuario</strong>. Este es el resumen del almacén.</p>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+@if (ViewBag.Aviso != null)
+{
+    <div class="alert alert-warning">@ViewBag.Aviso</div>
+}
+
+<div class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="tarjeta-kpi">
+            <span class="kpi-etiqueta">Artículos registrados</span>
+            <span class="kpi-valor">@Model.TotalArticulos</span>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="tarjeta-kpi">
+            <span class="kpi-etiqueta">Entradas del mes</span>
+            <span class="kpi-valor">@Model.EntradasMes</span>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="tarjeta-kpi">
+            <span class="kpi-etiqueta">Salidas del mes</span>
+            <span class="kpi-valor">@Model.SalidasMes</span>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="tarjeta-kpi tarjeta-alerta">
+            <span class="kpi-etiqueta">Alertas de stock bajo</span>
+            <span class="kpi-valor">@Model.AlertasActivas</span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-12 col-sm-6">
+        <div class="tarjeta-kpi" style="border-left-color: var(--naranja);">
+            <span class="kpi-etiqueta">Valor del stock</span>
+            <span class="kpi-valor" id="kpiValor">-</span>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6">
+        <div class="tarjeta-kpi" style="border-left-color: var(--naranja);">
+            <span class="kpi-etiqueta">Unidades en almacén</span>
+            <span class="kpi-valor" id="kpiUnidades">-</span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-12 col-lg-7">
+        <div class="tarjeta-grafico">
+            <h2>Stock actual frente al mínimo y al máximo</h2>
+            <div class="contenedor-grafico"><canvas id="graficoStock" aria-label="Stock actual por artículo" role="img"></canvas></div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-5">
+        <div class="tarjeta-grafico">
+            <h2>Unidades que entraron y salieron</h2>
+            <div class="contenedor-grafico"><canvas id="graficoMovimientos" aria-label="Entradas y salidas por artículo" role="img"></canvas></div>
+        </div>
+    </div>
+</div>
+<div class="alert alert-warning mt-3 d-none" id="errorGraficos">No se pudieron cargar los gráficos.</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script>
+        // Dashboard: pide los datos en JSON al servidor (AJAX) y dibuja dos gráficos.
+        $.getJSON('@Url.Action("DatosDashboard", "Home")')
+            .done(function (d) {
+                var azul = '#0c2ca3', azulOsc = '#16236b', naranja = '#ff7a00', gris = '#9aa3b2';
+                var fmt = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });
+                $('#kpiValor').text(fmt.format(d.valorTotal));
+                $('#kpiUnidades').text(d.unidadesTotal);
+
+                new Chart(document.getElementById('graficoStock'), {
+                    data: {
+                        labels: d.articulos,
+                        datasets: [
+                            { type: 'bar', label: 'Stock actual', data: d.stockActual, backgroundColor: azul },
+                            { type: 'line', label: 'Mínimo', data: d.stockMinimo, borderColor: naranja, backgroundColor: naranja, pointRadius: 4, borderWidth: 2, tension: 0 },
+                            { type: 'line', label: 'Máximo', data: d.stockMaximo, borderColor: gris, backgroundColor: gris, pointRadius: 4, borderWidth: 2, borderDash: [6, 4], tension: 0 }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } }, plugins: { legend: { position: 'bottom' } } }
+                });
+
+                new Chart(document.getElementById('graficoMovimientos'), {
+                    type: 'bar',
+                    data: {
+                        labels: d.articulos,
+                        datasets: [
+                            { label: 'Entradas', data: d.totalEntradas, backgroundColor: azul },
+                            { label: 'Salidas', data: d.totalSalidas, backgroundColor: naranja }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } }, plugins: { legend: { position: 'bottom' } } }
+                });
+            })
+            .fail(function () {
+                $('#errorGraficos').removeClass('d-none');
+            });
+    </script>
+}

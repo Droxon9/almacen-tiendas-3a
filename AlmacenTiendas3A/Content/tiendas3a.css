@@ -1,0 +1,350 @@
+/* ==========================================================
+   Almacen 3A - estilos del sistema
+   Colores tomados del sitio web de Tiendas 3A (3a.pe):
+   azul #0c2ca3, azul oscuro #16236b y naranja #ff7a00.
+   Se carga despues de Bootstrap 5.3 para ajustarlo a la marca.
+   ========================================================== */
+
+:root {
+    --azul: #0c2ca3;
+    --azul-osc: #16236b;
+    --naranja: #ff7a00;
+    --naranja-osc: #e06c00;
+    --fondo: #f4f6fb;
+    --texto: #1f2937;
+    --gris: #4b5563;
+    --borde: #e1e5ea;
+    --blanco: #ffffff;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* ---------- marca ---------- */
+.marca-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: var(--naranja);
+    color: var(--azul-osc);
+    font-weight: 800;
+    letter-spacing: .5px;
+    border-radius: .5rem;
+    padding: .2rem .65rem;
+}
+
+.marca-texto {
+    color: var(--blanco);
+    font-weight: 600;
+    margin-left: .6rem;
+}
+
+/* ---------- barra de navegacion ---------- */
+.navbar-3a {
+    background: var(--azul-osc);
+    border-bottom: 4px solid var(--naranja);
+}
+
+.navbar-3a .nav-link {
+    color: #dbe3ff;
+    font-weight: 500;
+    border-radius: .4rem;
+    padding: .45rem .8rem;
+}
+
+.navbar-3a .nav-link:hover,
+.navbar-3a .nav-link:focus {
+    color: var(--blanco);
+    background: rgba(255, 255, 255, .1);
+}
+
+.navbar-3a .nav-link.active {
+    color: var(--azul-osc);
+    background: var(--naranja);
+    font-weight: 700;
+}
+
+.navbar-3a .navbar-toggler {
+    border-color: rgba(255, 255, 255, .5);
+}
+
+.navbar-3a .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.usuario-info {
+    color: var(--blanco);
+    font-weight: 500;
+}
+
+.badge-rol {
+    background: var(--azul);
+    color: var(--blanco);
+    font-weight: 600;
+    margin-left: .35rem;
+}
+
+/* ---------- botones ---------- */
+.btn-3a {
+    background: var(--naranja);
+    border-color: var(--naranja);
+    color: var(--azul-osc);
+    font-weight: 700;
+}
+
+.btn-3a:hover,
+.btn-3a:focus {
+    background: var(--naranja-osc);
+    border-color: var(--naranja-osc);
+    color: var(--azul-osc);
+}
+
+.btn-3a-azul {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: var(--blanco);
+    font-weight: 600;
+}
+
+.btn-3a-azul:hover,
+.btn-3a-azul:focus {
+    background: var(--azul-osc);
+    border-color: var(--azul-osc);
+    color: var(--blanco);
+}
+
+.btn-3a-claro {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .6);
+    color: var(--blanco);
+}
+
+.btn-3a-claro:hover,
+.btn-3a-claro:focus {
+    background: var(--blanco);
+    color: var(--azul-osc);
+}
+
+/* ---------- contenido ---------- */
+.titulo-pagina {
+    color: var(--azul-osc);
+    font-size: 1.75rem;
+    font-weight: 700;
+    border-left: 6px solid var(--naranja);
+    padding-left: .75rem;
+    margin: 0;
+}
+
+.subtitulo {
+    color: var(--gris);
+    margin: .4rem 0 0 0;
+}
+
+.encabezado-pagina {
+    margin-bottom: 1.5rem;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: .75rem;
+    padding: 1.25rem;
+}
+
+.tarjeta-kpi {
+    display: flex;
+    flex-direction: column;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-left: 6px solid var(--azul);
+    border-radius: .75rem;
+    padding: 1rem 1.25rem;
+    height: 100%;
+}
+
+.tarjeta-kpi .kpi-etiqueta {
+    color: var(--gris);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.tarjeta-kpi .kpi-valor {
+    color: var(--azul-osc);
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.tarjeta-kpi.tarjeta-alerta {
+    border-left-color: var(--naranja);
+    background: #fff6ec;
+}
+
+.tarjeta-kpi.tarjeta-alerta .kpi-valor {
+    color: var(--naranja-osc);
+}
+
+/* ---------- tablas ---------- */
+.tabla-3a {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+}
+
+.tabla-3a thead th {
+    background: var(--azul-osc);
+    color: var(--blanco);
+    font-weight: 600;
+    border-color: var(--azul-osc);
+}
+
+.tabla-3a .monto {
+    text-align: right;
+}
+
+.navbar-3a .dropdown-menu {
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--naranja);
+    border-radius: .5rem;
+}
+
+.navbar-3a .dropdown-item:hover,
+.navbar-3a .dropdown-item:focus {
+    background: #eef1fb;
+    color: var(--azul-osc);
+}
+
+.navbar-3a .nav-link.dropdown-toggle.active {
+    color: var(--azul-osc);
+    background: var(--naranja);
+    font-weight: 700;
+}
+
+/* ---------- estados de stock ---------- */
+.estado-bajo,
+.estado-normal {
+    display: inline-block;
+    font-size: .8rem;
+    font-weight: 700;
+    border-radius: 1rem;
+    padding: .15rem .6rem;
+}
+
+.estado-bajo {
+    background: #fff0e0;
+    color: var(--naranja-osc);
+    border: 1px solid #ffc999;
+}
+
+.estado-normal {
+    background: #e8f5ec;
+    color: #1d6b3a;
+    border: 1px solid #b7e0c4;
+}
+
+.tabla-3a .num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabla-detalle input,
+.tabla-detalle select {
+    min-width: 90px;
+}
+
+.tarjeta-grafico {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: .75rem;
+    padding: 1rem 1.25rem;
+    height: 100%;
+}
+
+.tarjeta-grafico h2 {
+    color: var(--azul-osc);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: .75rem;
+}
+
+.contenedor-grafico {
+    position: relative;
+    height: 300px;
+}
+
+/* ---------- formularios y validacion ---------- */
+.form-label {
+    font-weight: 600;
+    color: var(--azul-osc);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 .2rem rgba(12, 44, 163, .2);
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+.validation-summary-errors ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+input.input-validation-error,
+select.input-validation-error {
+    border-color: #dc3545;
+}
+
+/* ---------- inicio de sesion ---------- */
+.fondo-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--azul-osc) 0%, var(--azul) 100%);
+    padding: 1rem;
+}
+
+.login-caja {
+    width: 100%;
+    max-width: 400px;
+    background: var(--blanco);
+    border-radius: 1rem;
+    border-top: 6px solid var(--naranja);
+    padding: 2rem;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .25);
+}
+
+.login-marca {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.login-marca .marca-logo {
+    font-size: 1.5rem;
+}
+
+.login-marca h1 {
+    color: var(--azul-osc);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: .8rem 0 0 0;
+}
+
+.login-marca p {
+    color: var(--gris);
+    margin: .2rem 0 0 0;
+}
+
+/* ---------- pie ---------- */
+.pie-pagina {
+    color: var(--gris);
+    font-size: .85rem;
+    text-align: center;
+    padding: 1.5rem 0;
+}

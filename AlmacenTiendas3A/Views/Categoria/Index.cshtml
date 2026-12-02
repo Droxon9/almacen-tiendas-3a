@@ -1,0 +1,61 @@
+﻿@model List<AlmacenTiendas3A.Entidades.Categoria>
+@{
+    ViewBag.Title = "Categorías";
+}
+
+<div class="encabezado-pagina d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+        <h1 class="titulo-pagina">Categorías</h1>
+        <p class="subtitulo">Agrupan los artículos del almacén.</p>
+    </div>
+    <a class="btn btn-3a" href="@Url.Action("Crear")"><i class="bi bi-plus-lg"></i> Nueva categoría</a>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Todavía no hay categorías registradas.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle tabla-3a">
+            <thead>
+                <tr>
+                    <th style="width: 90px;">Código</th>
+                    <th>Nombre</th>
+                    <th style="width: 220px;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var categoria in Model)
+                {
+                    <tr>
+                        <td>@categoria.IdCategoria</td>
+                        <td>@categoria.NomCategoria</td>
+                        <td>
+                            <a class="btn btn-sm btn-3a-azul" href="@Url.Action("Editar", new { id = categoria.IdCategoria })">Editar</a>
+                            @using (Html.BeginForm("Eliminar", "Categoria", new { id = categoria.IdCategoria }, FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('¿Eliminar esta categoría?');" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

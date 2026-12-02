@@ -1,0 +1,16 @@
+﻿@model AlmacenTiendas3A.Models.ProveedorViewModel
+@{
+    ViewBag.Title = "Editar proveedor";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Editar proveedor</h1>
+    <p class="subtitulo">Actualice los datos del proveedor.</p>
+</div>
+
+<div class="tarjeta" style="max-width: 720px;">
+    @using (Html.BeginForm("Editar", "Proveedor", FormMethod.Post))
+    {
+        @Html.Partial("_Formulario", Model)
+    }
+</div>

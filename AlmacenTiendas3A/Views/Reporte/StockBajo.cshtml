@@ -1,0 +1,61 @@
+﻿@model List<AlmacenTiendas3A.Entidades.FilaStockBajo>
+@{
+    ViewBag.Title = "Stock bajo";
+}
+
+<div class="encabezado-pagina d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+        <h1 class="titulo-pagina">Stock bajo</h1>
+        <p class="subtitulo">Artículos con stock igual o menor al mínimo y la cantidad sugerida para llegar al máximo.</p>
+    </div>
+    @if (Model.Count > 0)
+    {
+        <a class="btn btn-3a" href="@Url.Action("StockBajoExcel")"><i class="bi bi-file-earmark-excel"></i> Exportar a Excel</a>
+    }
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-success">Todos los artículos están por encima de su stock mínimo.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle tabla-3a">
+            <thead>
+                <tr>
+                    <th>Artículo</th>
+                    <th>Categoría</th>
+                    <th class="num">Stock actual</th>
+                    <th class="num">Mínimo</th>
+                    <th class="num">Máximo</th>
+                    <th class="num">Falta para el mínimo</th>
+                    <th class="num">Reponer (sugerido)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>@f.NomArticulo</td>
+                        <td>@f.NomCategoria</td>
+                        <td class="num">@f.StockActual</td>
+                        <td class="num">@f.StockMinimo</td>
+                        <td class="num">@f.StockMaximo</td>
+                        <td class="num">@f.Diferencia</td>
+                        <td class="num fw-bold" style="color: var(--naranja-osc);">@f.CantidadSugerida</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

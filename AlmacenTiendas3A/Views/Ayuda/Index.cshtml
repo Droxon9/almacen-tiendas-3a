@@ -1,0 +1,110 @@
+﻿@{
+    ViewBag.Title = "Ayuda";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Ayuda</h1>
+    <p class="subtitulo">Guía rápida para usar el sistema de almacén de Tiendas 3A.</p>
+</div>
+
+<div class="accordion" id="acordeonAyuda">
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ayuda1">Acceso y roles</button>
+        </h2>
+        <div id="ayuda1" class="accordion-collapse collapse show" data-bs-parent="#acordeonAyuda">
+            <div class="accordion-body">
+                <p>Para entrar se necesita un usuario y una contraseña. Hay dos roles:</p>
+                <ul>
+                    <li><strong>Administrador:</strong> mantiene el catálogo (artículos, categorías y proveedores) y además puede hacer todo lo del Encargado.</li>
+                    <li><strong>Encargado:</strong> registra entradas y salidas, consulta artículos, revisa el Kardex y el stock bajo.</li>
+                </ul>
+                <p class="mb-0">Si se intenta abrir una pantalla que no corresponde al rol, el sistema muestra "Acceso denegado". La sesión se cierra con el botón <strong>Salir</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ayuda2">Registrar una entrada</button>
+        </h2>
+        <div id="ayuda2" class="accordion-collapse collapse" data-bs-parent="#acordeonAyuda">
+            <div class="accordion-body">
+                <p>Menú <strong>Almacén &gt; Registrar entrada</strong>. Se usa cuando llega mercadería de un proveedor.</p>
+                <ol>
+                    <li>Elija el proveedor y, si quiere, escriba una observación.</li>
+                    <li>En el detalle, elija el artículo y escriba la cantidad recibida. El precio se llena con el precio de compra del artículo y se puede cambiar.</li>
+                    <li>Use <strong>Agregar artículo</strong> para sumar más líneas. No se puede repetir un artículo en la misma entrada.</li>
+                    <li>Pulse <strong>Registrar entrada</strong>. El stock de cada artículo sube de inmediato.</li>
+                </ol>
+                <p class="mb-0">La entrada se guarda completa o no se guarda: si algo falla, no queda ninguna línea a medias.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ayuda3">Registrar una salida</button>
+        </h2>
+        <div id="ayuda3" class="accordion-collapse collapse" data-bs-parent="#acordeonAyuda">
+            <div class="accordion-body">
+                <p>Menú <strong>Almacén &gt; Registrar salida</strong>. Se usa cuando la mercadería sale del almacén.</p>
+                <ol>
+                    <li>Escriba el motivo (por ejemplo, despacho a tienda o merma).</li>
+                    <li>Elija cada artículo y la cantidad. La pantalla muestra el stock disponible.</li>
+                    <li>Pulse <strong>Registrar salida</strong>.</li>
+                </ol>
+                <p class="mb-0">Si la cantidad pedida es mayor que el stock de algún artículo, el sistema rechaza toda la salida y no descuenta nada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ayuda4">Catálogo: artículos, categorías y proveedores</button>
+        </h2>
+        <div id="ayuda4" class="accordion-collapse collapse" data-bs-parent="#acordeonAyuda">
+            <div class="accordion-body">
+                <p>En el menú <strong>Catálogo</strong>, <strong>Artículos</strong> permite buscar por categoría o por parte del nombre y ver el stock y su estado (Normal o Bajo).</p>
+                <p>El Administrador puede además registrar, editar y eliminar artículos, categorías y proveedores. El stock de un artículo no se edita a mano: solo cambia con las entradas y las salidas.</p>
+                <p class="mb-0">No se puede eliminar una categoría con artículos, un artículo con movimientos ni un proveedor con entradas registradas.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ayuda5">Reportes: Kardex y stock bajo</button>
+        </h2>
+        <div id="ayuda5" class="accordion-collapse collapse" data-bs-parent="#acordeonAyuda">
+            <div class="accordion-body">
+                <p><strong>Kardex:</strong> elija un artículo y un rango de fechas. Verá cada entrada y salida con el saldo que va quedando. Con <strong>Exportar a Excel</strong> se descarga el mismo reporte.</p>
+                <p class="mb-0"><strong>Stock bajo:</strong> lista los artículos cuyo stock llegó al mínimo o por debajo, con la cantidad sugerida para reponer hasta el máximo. También se exporta a Excel.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ayuda6">Inicio y gráficos</button>
+        </h2>
+        <div id="ayuda6" class="accordion-collapse collapse" data-bs-parent="#acordeonAyuda">
+            <div class="accordion-body">
+                <p class="mb-0">La pantalla de inicio muestra el total de artículos, las entradas y salidas del mes y las alertas de stock bajo. Debajo hay dos gráficos: el stock actual de cada artículo frente a su mínimo y máximo, y el total de unidades que entraron y salieron.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ayuda7">Cambiar mi contraseña</button>
+        </h2>
+        <div id="ayuda7" class="accordion-collapse collapse" data-bs-parent="#acordeonAyuda">
+            <div class="accordion-body">
+                <p class="mb-0">Use el botón <strong>Contraseña</strong> de la barra superior. Escriba la contraseña actual, la nueva (entre 6 y 50 caracteres, distinta de la actual) y repítala para confirmar.</p>
+            </div>
+        </div>
+    </div>
+
+</div>

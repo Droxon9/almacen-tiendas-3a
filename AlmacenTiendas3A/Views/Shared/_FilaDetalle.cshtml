@@ -1,0 +1,37 @@
+﻿@model AlmacenTiendas3A.Models.FilaDetalleViewModel
+@using System.Globalization
+@{
+    var item = Model.Item ?? new ItemMovimientoViewModel();
+    string precio = item.PrecioUnitario.ToString("0.00", CultureInfo.InvariantCulture);
+}
+<tr class="fila-detalle">
+    <td>
+        <select class="form-select sel-articulo" name="Items[@Model.Indice].IdArticulo">
+            <option value="0">Seleccione un artículo</option>
+            @foreach (var a in Model.Articulos)
+            {
+                <option value="@a.IdArticulo"
+                        data-precio="@a.PrecioCompra.ToString("0.00", CultureInfo.InvariantCulture)"
+                        data-stock="@a.StockActual"
+                        @(a.IdArticulo == item.IdArticulo ? "selected" : "")>@a.NomArticulo</option>
+            }
+        </select>
+    </td>
+    @if (!Model.ConPrecio)
+    {
+        <td class="num celda-stock text-muted">-</td>
+    }
+    <td>
+        <input type="number" class="form-control in-cantidad" name="Items[@Model.Indice].Cantidad" min="1" step="1" value="@(item.Cantidad > 0 ? item.Cantidad.ToString() : "")" />
+    </td>
+    @if (Model.ConPrecio)
+    {
+        <td>
+            <input type="number" class="form-control in-precio" name="Items[@Model.Indice].PrecioUnitario" min="0" step="0.01" value="@precio" />
+        </td>
+        <td class="num celda-subtotal">S/ 0.00</td>
+    }
+    <td class="text-end">
+        <button type="button" class="btn btn-sm btn-outline-danger btn-quitar" title="Quitar línea"><i class="bi bi-x-lg"></i></button>
+    </td>
+</tr>

@@ -1,0 +1,16 @@
+﻿@model AlmacenTiendas3A.Models.ArticuloViewModel
+@{
+    ViewBag.Title = "Editar artículo";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Editar artículo</h1>
+    <p class="subtitulo">Stock actual: <strong>@Model.StockActual</strong> unidades. Solo cambia con las entradas y las salidas.</p>
+</div>
+
+<div class="tarjeta" style="max-width: 720px;">
+    @using (Html.BeginForm("Editar", "Articulo", FormMethod.Post))
+    {
+        @Html.Partial("_Formulario", Model)
+    }
+</div>

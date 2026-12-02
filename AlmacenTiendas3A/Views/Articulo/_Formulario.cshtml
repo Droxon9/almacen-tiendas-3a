@@ -1,0 +1,41 @@
+﻿@model AlmacenTiendas3A.Models.ArticuloViewModel
+
+@Html.AntiForgeryToken()
+@Html.HiddenFor(m => m.IdArticulo)
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.NomArticulo, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.NomArticulo, new { @class = "form-control", maxlength = 100, autofocus = "autofocus" })
+    @Html.ValidationMessageFor(m => m.NomArticulo, "", new { @class = "text-danger small" })
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-md-7">
+        @Html.LabelFor(m => m.IdCategoria, new { @class = "form-label" })
+        @Html.DropDownListFor(m => m.IdCategoria, Model.Categorias, "Seleccione una categoría", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.IdCategoria, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-12 col-md-5">
+        @Html.LabelFor(m => m.PrecioCompra, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.PrecioCompra, new { @class = "form-control", type = "number", step = "0.01", min = "0" })
+        @Html.ValidationMessageFor(m => m.PrecioCompra, "", new { @class = "text-danger small" })
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-md-6">
+        @Html.LabelFor(m => m.StockMinimo, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.StockMinimo, new { @class = "form-control", type = "number", step = "1", min = "0" })
+        @Html.ValidationMessageFor(m => m.StockMinimo, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-12 col-md-6">
+        @Html.LabelFor(m => m.StockMaximo, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.StockMaximo, new { @class = "form-control", type = "number", step = "1", min = "0" })
+        @Html.ValidationMessageFor(m => m.StockMaximo, "", new { @class = "text-danger small" })
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <button type="submit" class="btn btn-3a">Guardar</button>
+    <a class="btn btn-outline-secondary" href="@Url.Action("Index")">Cancelar</a>
+</div>

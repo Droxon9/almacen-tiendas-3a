@@ -1,0 +1,16 @@
+﻿@model AlmacenTiendas3A.Models.CategoriaViewModel
+@{
+    ViewBag.Title = "Editar categoría";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Editar categoría</h1>
+    <p class="subtitulo">Cambie el nombre de la categoría.</p>
+</div>
+
+<div class="tarjeta" style="max-width: 560px;">
+    @using (Html.BeginForm("Editar", "Categoria", FormMethod.Post))
+    {
+        @Html.Partial("_Formulario", Model)
+    }
+</div>

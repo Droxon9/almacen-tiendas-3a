@@ -1,0 +1,81 @@
+﻿@model AlmacenTiendas3A.Models.SalidaViewModel
+@{
+    ViewBag.Title = "Registrar salida";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Registrar salida</h1>
+    <p class="subtitulo">Despacho de mercadería. Si un artículo no tiene stock suficiente, no se guarda ninguna línea.</p>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@using (Html.BeginForm("Registrar", "Salida", FormMethod.Post, new { id = "formMovimiento", data_con_precio = "false" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="alert alert-danger d-none" id="errorDetalle"></div>
+    @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
+
+    <div class="tarjeta mb-3">
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                @Html.LabelFor(m => m.Motivo, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Motivo, new { @class = "form-control", maxlength = 100, list = "motivosComunes", placeholder = "Ej.: Despacho a tienda" })
+                <datalist id="motivosComunes">
+                    <option value="Despacho a tienda"></option>
+                    <option value="Merma"></option>
+                    <option value="Devolución a proveedor"></option>
+                    <option value="Ajuste de inventario"></option>
+                </datalist>
+            </div>
+            <div class="col-12 col-md-6">
+                @Html.LabelFor(m => m.Observacion, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Observacion, new { @class = "form-control", maxlength = 200, placeholder = "Opcional" })
+            </div>
+        </div>
+    </div>
+
+    <div class="tarjeta mb-3">
+        <h2 class="h5 mb-3" style="color: var(--azul-osc);">Detalle de la salida</h2>
+        <div class="table-responsive">
+            <table class="table align-middle tabla-3a tabla-detalle">
+                <thead>
+                    <tr>
+                        <th>Artículo</th>
+                        <th class="num" style="width: 130px;">Stock disponible</th>
+                        <th style="width: 140px;">Cantidad</th>
+                        <th style="width: 60px;"></th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoDetalle">
+                    @for (int i = 0; i < Model.Items.Count; i++)
+                    {
+                        @Html.Partial("_FilaDetalle", new FilaDetalleViewModel { Indice = i.ToString(), Item = Model.Items[i], Articulos = Model.Articulos, ConPrecio = false })
+                    }
+                </tbody>
+            </table>
+        </div>
+        <button type="button" class="btn btn-3a-azul" id="btnAgregarFila"><i class="bi bi-plus-lg"></i> Agregar artículo</button>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-3a">Registrar salida</button>
+        <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Home")">Cancelar</a>
+    </div>
+}
+
+<script type="text/template" id="plantillaFila">
+    @Html.Partial("_FilaDetalle", new FilaDetalleViewModel { Indice = "__i__", Item = null, Articulos = Model.Articulos, ConPrecio = false })
+</script>
+
+@section scripts {
+    <script src="~/Content/movimientos.js"></script>
+}

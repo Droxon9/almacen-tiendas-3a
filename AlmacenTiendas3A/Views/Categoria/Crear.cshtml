@@ -1,0 +1,16 @@
+﻿@model AlmacenTiendas3A.Models.CategoriaViewModel
+@{
+    ViewBag.Title = "Nueva categoría";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Nueva categoría</h1>
+    <p class="subtitulo">Registre una categoría para agrupar artículos.</p>
+</div>
+
+<div class="tarjeta" style="max-width: 560px;">
+    @using (Html.BeginForm("Crear", "Categoria", FormMethod.Post))
+    {
+        @Html.Partial("_Formulario", Model)
+    }
+</div>

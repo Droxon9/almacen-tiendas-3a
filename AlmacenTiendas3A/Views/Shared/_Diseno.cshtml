@@ -1,0 +1,92 @@
+﻿@{
+    var usuario = Sesion.Actual;
+    var controlador = (ViewContext.RouteData.Values["controller"] as string) ?? "";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Almacén 3A</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/Content/tiendas3a.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-3a">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index", "Home")">
+                <span class="marca-logo"><i class="bi bi-box-seam"></i> 3A</span>
+                <span class="marca-texto">Almacén</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link @(controlador == "Home" ? "active" : "")" href="@Url.Action("Index", "Home")">Inicio</a>
+                    </li>
+                    @if (usuario != null)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(controlador == "Entrada" || controlador == "Salida" ? "active" : "")" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Almacén</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Registrar", "Entrada")">Registrar entrada</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Registrar", "Salida")">Registrar salida</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(controlador == "Articulo" || controlador == "Categoria" || controlador == "Proveedor" ? "active" : "")" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Articulo")">Artículos</a></li>
+                                @if (usuario.Rol == "Administrador")
+                                {
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Categoria")">Categorías</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Proveedor")">Proveedores</a></li>
+                                }
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(controlador == "Reporte" ? "active" : "")" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reportes</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Kardex", "Reporte")">Kardex</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("StockBajo", "Reporte")">Stock bajo</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(controlador == "Ayuda" ? "active" : "")" href="@Url.Action("Index", "Ayuda")">Ayuda</a>
+                        </li>
+                    }
+                </ul>
+                @if (usuario != null)
+                {
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="usuario-info">@usuario.NomUsuario <span class="badge badge-rol">@usuario.Rol</span></span>
+                        <a class="btn btn-sm btn-3a-claro" href="@Url.Action("CambiarClave", "Cuenta")"><i class="bi bi-key"></i> Contraseña</a>
+                        @using (Html.BeginForm("Salir", "Cuenta", FormMethod.Post, new { @class = "m-0" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-3a-claro"><i class="bi bi-box-arrow-right"></i> Salir</button>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    <footer class="pie-pagina">
+        Tiendas 3A - Gestión de almacenamiento | Proyecto de Desarrollo de Software II
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

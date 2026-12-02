@@ -1,0 +1,16 @@
+﻿@model AlmacenTiendas3A.Models.ArticuloViewModel
+@{
+    ViewBag.Title = "Nuevo artículo";
+}
+
+<div class="encabezado-pagina">
+    <h1 class="titulo-pagina">Nuevo artículo</h1>
+    <p class="subtitulo">El stock inicia en 0 y sube cuando se registran entradas.</p>
+</div>
+
+<div class="tarjeta" style="max-width: 720px;">
+    @using (Html.BeginForm("Crear", "Articulo", FormMethod.Post))
+    {
+        @Html.Partial("_Formulario", Model)
+    }
+</div>

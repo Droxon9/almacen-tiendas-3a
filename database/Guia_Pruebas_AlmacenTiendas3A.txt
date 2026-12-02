@@ -1,0 +1,340 @@
+GUIA DE PRUEBAS DEL SISTEMA ALMACEN TIENDAS 3A
+Proyecto Desarrollo de Software II
+
+Para qué sirve esta guía: recorrer cada función de la web, comprobar que hace lo esperado y tomar las capturas que irán en la sección "Aplicación web" del informe. Cada paso dice qué hacer, qué debe pasar y, cuando corresponde, qué captura tomar (CAPTURA 01, 02, etc., en el orden en que conviene pegarlas en el Word).
+
+Consejo para las capturas: usar el navegador a pantalla completa o con la ventana ancha, con zoom al 100 %, y recortar solo la parte útil. Cuando una captura pida mostrar un mensaje, tomarla con el mensaje visible antes de cambiar de pantalla.
+
+
+------------------------------------------------------------
+0. PREPARACION
+------------------------------------------------------------
+
+0.1 Base de datos
+Abrir SQL Server Management Studio y ejecutar el archivo BD_Tiendas3A.sql completo. Este script borra y vuelve a crear la base, así que deja los datos de ejemplo limpios (6 artículos, 4 categorías, 1 proveedor, 3 entradas, 1 salida). Conviene ejecutarlo justo antes de empezar estas pruebas para que los números de esta guía coincidan.
+
+0.2 Visual Studio
+Abrir la solución, aceptar la recarga del proyecto si Visual Studio la pide, compilar (Ctrl + Mayús + B) y ejecutar con F5. Si el servidor de SQL no es el punto ".", cambiar "Data Source" en la cadena de conexión "Tiendas3A" del archivo Web.config.
+
+0.3 Usuarios de prueba
+Administrador: usuario admin, contraseña admin123
+Encargado: usuario encargado, contraseña enc456
+
+Datos de ejemplo de partida (para comparar resultados):
+Fideos Don Chef 500 g: stock 25, mínimo 40, máximo 120
+Snack Boca a Boca 150 g: stock 20, mínimo 30, máximo 90
+Detergente Magico Ultra 800 g: stock 15, mínimo 20, máximo 60
+Lavavajilla Lavalu 500 ml: stock 40, mínimo 20, máximo 60
+Leche Bianca 400 g: stock 70, mínimo 30, máximo 100
+Yogurt Nona 1 L: stock 30, mínimo 20, máximo 50
+Valor total del stock: S/ 753.50. Unidades: 200.
+
+
+------------------------------------------------------------
+1. INICIO DE SESION (LOGIN)
+------------------------------------------------------------
+
+Qué se prueba: que solo entra quien tiene usuario y contraseña correctos, y que el formulario valida antes de consultar la base.
+
+1.1 Abrir la dirección del sitio. Como no hay sesión, el sistema muestra la pantalla de inicio de sesión.
+CAPTURA 01: pantalla de login vacía.
+
+1.2 Pulsar "Ingresar" sin escribir nada. Deben aparecer los mensajes de campo obligatorio (usuario y contraseña).
+CAPTURA 02: login con los mensajes de validación.
+
+1.3 Escribir usuario admin y una contraseña equivocada (por ejemplo 1234). Debe aparecer "Usuario o contraseña incorrectos."
+CAPTURA 03: login con el mensaje de credenciales incorrectas.
+
+1.4 Escribir admin y admin123. Debe entrar a la pantalla de Inicio, y arriba a la derecha se ve el usuario con su rol (Administrador).
+(La captura de esta pantalla va en el punto 2.)
+
+
+------------------------------------------------------------
+2. INICIO (HOME) Y DASHBOARD
+------------------------------------------------------------
+
+Qué se prueba: los indicadores del almacén y los dos gráficos, que se cargan por AJAX desde un JSON.
+
+2.1 Con la sesión del administrador, observar las tarjetas: Artículos registrados 6, Entradas del mes 3, Salidas del mes 1, Alertas de stock bajo 3. Debajo: Valor del stock S/ 753.50 y Unidades en almacén 200.
+CAPTURA 04: pantalla de Inicio completa, con tarjetas y los dos gráficos (esperar un par de segundos a que carguen).
+
+2.2 Pasar el mouse sobre las barras y los puntos del gráfico. Debe mostrar el nombre del artículo y el valor.
+CAPTURA 05 (opcional): gráfico con el detalle de una barra visible.
+
+2.3 Lo que muestra cada gráfico: el de la izquierda compara el stock actual de cada artículo con su mínimo (línea naranja) y su máximo (línea punteada). El de la derecha muestra las unidades que entraron y las que salieron por artículo.
+
+Nota: este módulo se vuelve a revisar al final (punto 12), porque después de registrar entradas y salidas los números cambian.
+
+
+------------------------------------------------------------
+3. CATEGORIAS (solo Administrador)
+------------------------------------------------------------
+
+Qué se prueba: listar, registrar, editar y eliminar, con validaciones y bloqueo cuando la categoría tiene artículos.
+
+3.1 Menú Catálogo > Categorías. Debe verse la lista con Abarrotes, Lacteos, Limpieza y Snacks.
+CAPTURA 06: lista de categorías.
+
+3.2 Pulsar "Nueva categoría" y guardar sin escribir nada. Debe pedir el nombre.
+CAPTURA 07: formulario con el mensaje de validación.
+
+3.3 Escribir "Bebidas" y guardar. Debe volver a la lista con el mensaje "Categoría registrada correctamente."
+CAPTURA 08: lista con el mensaje verde y la categoría nueva.
+
+3.4 Intentar registrar otra vez "Bebidas" (o "bebidas" en minúsculas). Debe avisar "Ya existe una categoría con ese nombre."
+CAPTURA 09: mensaje de nombre duplicado.
+
+3.5 Editar "Bebidas": cambiar el nombre a "Bebidas y jugos" y guardar. Debe aparecer "Categoría actualizada correctamente."
+
+3.6 Eliminar "Abarrotes" (tiene artículos). Confirmar en el cuadro. Debe rechazarlo con el mensaje de que tiene artículos asociados.
+CAPTURA 10: mensaje de error al eliminar una categoría con artículos.
+
+3.7 Eliminar "Bebidas y jugos" (no tiene artículos). Debe eliminarse con el mensaje de confirmación. Más adelante se vuelve a crear "Bebidas" para probar un artículo nuevo.
+(Si quiere conservar la categoría para el paso 4, hacer este punto 3.7 después del punto 4.)
+
+
+------------------------------------------------------------
+4. ARTICULOS
+------------------------------------------------------------
+
+Qué se prueba: la consulta con filtros (para ambos roles) y el mantenimiento (solo Administrador). El stock actual no se escribe a mano: nace en 0 y solo cambia con entradas y salidas.
+
+4.1 Menú Catálogo > Artículos. Debe verse la lista de 6 artículos con stock, mínimo, máximo y estado (Bajo en naranja, Normal en verde). Esperado: Fideos, Snack y Detergente en "Bajo".
+CAPTURA 11: lista de artículos con los estados.
+
+4.2 Filtros. Elegir la categoría "Limpieza" y pulsar Buscar: solo deben salir Detergente y Lavavajilla. Pulsar Limpiar. Luego escribir "leche" en el nombre y Buscar: solo sale Leche Bianca.
+CAPTURA 12: resultado de un filtro (por ejemplo, categoría Limpieza).
+
+4.3 Pulsar "Nuevo artículo" y guardar vacío. Deben aparecer los mensajes de nombre y categoría obligatorios.
+CAPTURA 13: formulario de artículo con validaciones.
+
+4.4 Probar la regla del stock: nombre "Galletas Soda 200 g", categoría Snacks, precio 1.50, stock mínimo 20 y stock máximo 10. Debe rechazar con "El stock máximo no puede ser menor que el mínimo".
+CAPTURA 14: mensaje de stock máximo menor que el mínimo.
+
+4.5 Corregir: stock máximo 80 (mínimo 20). Guardar. Debe volver a la lista con "Artículo registrado correctamente" y el artículo nuevo con stock 0 y estado Bajo (0 es menor o igual al mínimo).
+CAPTURA 15: lista con el mensaje y el artículo nuevo.
+
+4.6 Registrar de nuevo "Galletas Soda 200 g". Debe avisar "Ya existe un artículo con ese nombre."
+
+4.7 Editar "Galletas Soda 200 g": subir el precio a 1.80 y guardar. Debe aparecer "Artículo actualizado correctamente". En la pantalla de edición se ve el texto con el stock actual (0).
+CAPTURA 16: pantalla de edición mostrando el stock actual.
+
+4.8 Eliminar "Fideos Don Chef 500 g" (tiene movimientos). Debe rechazarlo con el mensaje de que tiene movimientos registrados.
+CAPTURA 17: mensaje de error al eliminar un artículo con movimientos.
+
+Nota: "Galletas Soda 200 g" se usa en los puntos 6 y 7. No eliminarlo todavía.
+
+
+------------------------------------------------------------
+5. PROVEEDORES (solo Administrador)
+------------------------------------------------------------
+
+Qué se prueba: el mantenimiento de proveedores y la validación del RUC.
+
+5.1 Menú Catálogo > Proveedores. Debe verse "Proveedor Ejemplo S.A.C." con RUC 20123456789.
+CAPTURA 18: lista de proveedores.
+
+5.2 "Nuevo proveedor": razón social "Distribuidora Andina SAC", RUC "123". Debe rechazar: "El RUC debe tener exactamente 11 dígitos".
+CAPTURA 19: validación del RUC.
+
+5.3 Probar teléfono con letras (por ejemplo "abc"). Debe rechazarlo: solo admite números, espacios, + y -.
+
+5.4 Registrar correctamente: razón social "Distribuidora Andina SAC", RUC 20987654321, teléfono 014445566, dirección "Av. Argentina 123, Callao". Debe aparecer "Proveedor registrado correctamente".
+CAPTURA 20: lista con el mensaje y el proveedor nuevo.
+
+5.5 Registrar otro proveedor con el mismo RUC. Debe avisar "Ya existe un proveedor con ese RUC."
+
+5.6 Editar el proveedor nuevo (cambiar la dirección) y guardar. Debe aparecer "Proveedor actualizado correctamente".
+
+5.7 Eliminar "Proveedor Ejemplo S.A.C." (tiene entradas). Debe rechazarlo con el mensaje de que tiene entradas registradas.
+CAPTURA 21: mensaje de error al eliminar un proveedor con entradas.
+
+
+------------------------------------------------------------
+6. ENTRADAS DE MERCADERIA
+------------------------------------------------------------
+
+Qué se prueba: el registro de una entrada con varias líneas, el cálculo del total, las validaciones y que el stock suba. La entrada se guarda completa o no se guarda.
+
+6.1 Menú Almacén > Registrar entrada. Se ve el formulario con una línea de detalle vacía.
+CAPTURA 22: formulario de entrada vacío.
+
+6.2 Pulsar "Registrar entrada" sin completar nada. Debe avisar que seleccione el artículo en la línea 1 (aviso en pantalla, antes de llegar al servidor).
+CAPTURA 23: aviso de la línea sin artículo.
+
+6.3 Elegir proveedor "Distribuidora Andina SAC". En la línea 1 elegir "Galletas Soda 200 g". El precio unitario se llena solo con el precio de compra (1.80). Cantidad 50. El subtotal debe ser S/ 90.00.
+
+6.4 Pulsar "Agregar artículo". En la línea 2 elegir "Fideos Don Chef 500 g" (precio 2.20) y cantidad 100. Subtotal S/ 220.00. El total de la entrada debe ser S/ 310.00.
+CAPTURA 24: formulario con las dos líneas y el total S/ 310.00, antes de guardar.
+
+6.5 Prueba del artículo repetido: agregar una tercera línea con "Galletas Soda 200 g" y pulsar Registrar. Debe rechazar: "Un mismo artículo no puede repetirse en el detalle".
+CAPTURA 25: mensaje de artículo repetido.
+Luego quitar esa tercera línea con el botón X rojo.
+
+6.5b Escribir observación "Entrada de prueba" y pulsar "Registrar entrada". Debe aparecer "Entrada N.º 4 registrada. El stock de los artículos ya se actualizó." (el número puede variar si ya se hicieron otras entradas).
+CAPTURA 26: mensaje de entrada registrada.
+
+6.6 Comprobar el efecto: ir a Catálogo > Artículos. "Galletas Soda 200 g" debe tener stock 50 y "Fideos Don Chef 500 g" debe pasar de 25 a 125 (ya no está en estado Bajo).
+CAPTURA 27: lista de artículos con el stock actualizado.
+
+
+------------------------------------------------------------
+7. SALIDAS DE MERCADERIA
+------------------------------------------------------------
+
+Qué se prueba: el descuento de stock, el motivo obligatorio y, sobre todo, que si una línea no tiene stock suficiente no se guarda ninguna (transacción con Rollback).
+
+7.1 Menú Almacén > Registrar salida. En el formulario, al elegir un artículo se muestra su stock disponible.
+CAPTURA 28: formulario de salida con una línea que muestra el stock disponible.
+
+7.2 Pulsar "Registrar salida" con la línea vacía. Debe avisar que seleccione el artículo.
+
+7.3 Elegir "Leche Bianca 400 g" (stock 70) y cantidad 10, pero dejar el motivo vacío. Al registrar, debe decir "Ingrese el motivo de la salida".
+
+7.4 Escribir el motivo "Despacho a tienda" (la lista sugiere motivos comunes) y registrar. Debe aparecer "Salida N.º 2 registrada...". El stock de la leche baja de 70 a 60.
+CAPTURA 29: mensaje de salida registrada.
+
+7.5 Prueba de la transacción (la más importante de esta sección). Registrar una salida con motivo "Prueba de stock" y dos líneas:
+ Línea 1: Yogurt Nona 1 L, cantidad 5 (hay 30, alcanza).
+ Línea 2: Detergente Magico Ultra 800 g, cantidad 99 (solo hay 15, no alcanza).
+Debe rechazar con "Stock insuficiente para el articulo indicado."
+CAPTURA 30: mensaje de stock insuficiente.
+
+7.6 Comprobar que no se aplicó nada: en Catálogo > Artículos, el Yogurt debe seguir con stock 30 (la línea 1 no se descontó aunque era válida) y el Detergente con 15.
+CAPTURA 31: lista de artículos mostrando Yogurt en 30 y Detergente en 15, como evidencia del Rollback.
+
+
+------------------------------------------------------------
+8. KARDEX
+------------------------------------------------------------
+
+Qué se prueba: el historial de un artículo con el saldo acumulado, la validación del rango de fechas y la exportación a Excel.
+
+8.1 Menú Reportes > Kardex. Las fechas vienen precargadas (del día 1 del mes a hoy).
+CAPTURA 32: pantalla del Kardex sin consultar.
+
+8.2 Pulsar "Consultar" sin elegir artículo. Debe pedir que seleccione un artículo.
+
+8.3 Poner la fecha "Desde" posterior a la "Hasta". Debe avisar que la fecha de fin no puede ser anterior a la de inicio.
+
+8.4 Elegir "Fideos Don Chef 500 g" con el rango del mes completo. Debe mostrar tres movimientos: Entrada 100 (saldo 100), Salida 75 (saldo 25) y la Entrada de prueba del punto 6 de 100 (saldo 125). El saldo de la última fila debe coincidir con el stock actual del artículo.
+CAPTURA 33: Kardex de los fideos con las filas y los saldos.
+
+8.5 Pulsar "Exportar a Excel". Se descarga un archivo .xlsx. Abrirlo: debe tener el título "Kardex de Fideos Don Chef 500 g", el rango de fechas y las mismas filas.
+CAPTURA 34: el archivo de Excel abierto.
+
+8.6 Elegir un rango de fechas sin movimientos (por ejemplo, el mes anterior). Debe decir que no hay movimientos en ese rango.
+
+
+------------------------------------------------------------
+9. STOCK BAJO
+------------------------------------------------------------
+
+Qué se prueba: que el reporte liste los artículos con stock igual o menor al mínimo y la cantidad sugerida para reponer hasta el máximo.
+
+9.1 Menú Reportes > Stock bajo. Después de las pruebas anteriores, deben aparecer: Snack Boca a Boca (stock 20, mínimo 30, reponer 70) y Detergente Magico Ultra (stock 15, mínimo 20, reponer 45). Los fideos ya no aparecen porque subieron a 125. La cantidad sugerida es el máximo menos el stock actual.
+CAPTURA 35: reporte de stock bajo.
+
+9.2 Pulsar "Exportar a Excel" y abrir el archivo. Debe tener las columnas Artículo, Categoría, Stock actual, Stock mínimo, Stock máximo, Faltante al mínimo y Cantidad sugerida a reponer.
+CAPTURA 36: el Excel de stock bajo abierto.
+
+9.3 Verificar la alerta del Inicio: la tarjeta "Alertas de stock bajo" debe coincidir con la cantidad de filas de este reporte (ver punto 12).
+
+
+------------------------------------------------------------
+10. CAMBIAR CONTRASEÑA (utilitario)
+------------------------------------------------------------
+
+Qué se prueba: que se pida la contraseña actual, que la nueva cumpla las reglas y que el cambio realmente se aplique.
+
+10.1 Pulsar el botón "Contraseña" de la barra superior.
+CAPTURA 37: formulario de cambio de contraseña.
+
+10.2 Contraseña actual equivocada: debe avisar "La contraseña actual es incorrecta."
+CAPTURA 38: mensaje de contraseña actual incorrecta.
+
+10.3 Contraseña nueva "abc": debe avisar que tiene que tener entre 6 y 50 caracteres.
+
+10.4 Confirmación distinta de la nueva: debe avisar que no coincide.
+
+10.5 Escribir actual admin123, nueva admin456, confirmación admin456. Debe volver al Inicio con "Contraseña actualizada correctamente."
+CAPTURA 39: Inicio con el mensaje de contraseña actualizada.
+
+10.6 Cerrar sesión (botón Salir) y entrar con admin y admin456 para confirmar el cambio. Luego repetir el cambio para dejar la contraseña original (de admin456 a admin123), así las pruebas siguientes y los compañeros usan la misma clave.
+
+
+------------------------------------------------------------
+11. AYUDA
+------------------------------------------------------------
+
+11.1 Menú Ayuda. Se ve una lista de secciones desplegables (Acceso y roles, Registrar una entrada, Registrar una salida, Catálogo, Reportes, Inicio y gráficos, Cambiar mi contraseña). Abrir y cerrar varias.
+CAPTURA 40: pantalla de Ayuda con una sección abierta.
+
+
+------------------------------------------------------------
+12. REVISION FINAL DEL INICIO
+------------------------------------------------------------
+
+12.1 Volver a Inicio. Después de las pruebas, los números cambiaron. Comprobar que son coherentes con lo hecho: Artículos registrados 7 (6 originales más Galletas), Entradas del mes 4, Salidas del mes 2.
+CAPTURA 41: Inicio con los indicadores y los gráficos actualizados (útil para mostrar que el dashboard refleja los movimientos).
+
+
+------------------------------------------------------------
+13. PRUEBA DE ROLES (usuario Encargado)
+------------------------------------------------------------
+
+Qué se prueba: que cada rol vea solo lo que le corresponde.
+
+13.1 Cerrar sesión y entrar con encargado / enc456.
+
+13.2 Revisar el menú. El Encargado ve Almacén, Catálogo (solo "Artículos"), Reportes y Ayuda. No ve Categorías ni Proveedores.
+CAPTURA 42: barra de menú del Encargado con el menú Catálogo abierto.
+
+13.3 Entrar a Catálogo > Artículos. Puede buscar y filtrar, pero no aparecen los botones "Nuevo artículo", "Editar" ni "Eliminar".
+CAPTURA 43: lista de artículos sin botones de mantenimiento.
+
+13.4 Escribir en la barra de direcciones la ruta de Proveedores (la misma dirección del sitio seguida de /Proveedor). Debe mostrar "Acceso denegado". Repetir con /Categoria.
+CAPTURA 44: pantalla de acceso denegado.
+
+13.5 Registrar una salida con el Encargado (por ejemplo, 2 unidades de Lavavajilla con motivo "Despacho a tienda"). Debe funcionar, porque las entradas y salidas son del Encargado.
+
+
+------------------------------------------------------------
+14. SEGURIDAD BASICA
+------------------------------------------------------------
+
+14.1 Cerrar sesión con "Salir". Debe volver al login.
+
+14.2 Con la sesión cerrada, escribir en la barra la ruta de cualquier pantalla (por ejemplo /Articulo). Debe llevar al login (y al entrar vuelve a la pantalla pedida).
+
+14.3 Con la sesión cerrada, pulsar el botón "atrás" del navegador. No debe mostrar datos del sistema.
+(Estas pruebas respaldan el requisito de seguridad del informe; si el docente lo pide, tomar una captura del login tras intentar entrar por URL.)
+
+
+------------------------------------------------------------
+RESUMEN DE CAPTURAS PARA EL INFORME
+------------------------------------------------------------
+
+Para el apartado "Aplicación web" de la sección 6 del informe se propone un apartado por módulo, con estas capturas:
+
+Login: 01, 02, 03
+Inicio y dashboard: 04, 05, 41
+Categorías: 06 a 10
+Artículos: 11 a 17
+Proveedores: 18 a 21
+Entradas: 22 a 27
+Salidas: 28 a 31
+Kardex: 32 a 34
+Stock bajo: 35, 36
+Cambiar contraseña: 37, 38, 39
+Ayuda: 40
+Roles y seguridad: 42, 43, 44
+
+Si el informe pide pocas capturas, las más importantes (que muestran lo que hace distinto al sistema) son: 04 (dashboard), 24 y 26 (entrada con varias líneas), 30 y 31 (rechazo por stock y Rollback), 33 (Kardex con saldos), 35 (stock bajo con cantidad sugerida) y 44 (acceso denegado por rol).
+
+
+------------------------------------------------------------
+DESPUES DE LAS PRUEBAS
+------------------------------------------------------------
+
+Las pruebas dejan datos nuevos (artículo, proveedor, entradas, salidas). Para volver al estado inicial, ejecutar de nuevo BD_Tiendas3A.sql completo en SQL Server Management Studio. Si una prueba no da el resultado esperado, anotar el paso y lo que se vio en pantalla para revisarlo.
